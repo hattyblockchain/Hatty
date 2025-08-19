@@ -1,0 +1,50 @@
+{
+  "name": "Hatty Complete Mining Package",
+  "version": "1.0.0",
+  "description": "Complete Hatty blockchain mining suite with AI training capabilities",
+  "files": 28,
+  "directories": 4,
+  "totalSize": 1200000,
+  "created": "2025-08-18T21:23:11.633Z",
+  "updated": "2025-08-18T22:15:00.000Z",
+  "features": [
+    "Hatty Mining Manager (JavaScript & TypeScript)",
+    "Background Mining System",
+    "Interactive Mining Scripts",
+    "Wallet Management Tools",
+    "Balance & Status Monitoring",
+    "AI Training Integration",
+    "Reward Distribution System",
+    "Project Valuation Tools",
+    "Comprehensive Documentation",
+    "Easy Installation Scripts",
+    "Windows Batch Files",
+    "Complete Setup Wizard"
+  ],
+  "components": {
+    "mining_manager": {
+      "files": ["hatty-mining-manager.js", "hatty-mining-manager.ts"],
+      "description": "Terminal-based mining management interface"
+    },
+    "mining_engine": {
+      "files": ["vyron-background-miner.js", "vyron-mining-script.js"],
+      "description": "Core mining and AI training system"
+    },
+    "tools": {
+      "files": ["check-mining-status.js", "check-balance.js", "change-wallet.js", "manage-wallet.js"],
+      "description": "Supporting utilities and monitoring tools"
+    },
+    "configuration": {
+      "files": ["mining-config.json", "package.json", "tsconfig.json"],
+      "description": "System configuration and dependencies"
+    },
+    "documentation": {
+      "files": ["README.md", "MINING-MANAGER-README.md", "NEW-REWARDS-SYSTEM.md"],
+      "description": "Comprehensive guides and documentation"
+    },
+    "installation": {
+      "files": ["install-complete.bat", "start-mining-manager.bat", "start-mining-manager-ts.bat"],
+      "description": "Easy installation and startup scripts"
+    }
+  }
+}

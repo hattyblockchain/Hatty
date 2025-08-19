@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎩 Hatty - AI-Powered Blockchain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+                 :root {
+             --primary: #7c3aed;
+             --primary-dark: #6d28d9;
+             --secondary: #ec4899;
+             --accent: #06b6d4;
+             --success: #10b981;
+             --warning: #f59e0b;
+             --error: #ef4444;
+             --dark: #111827;
+             --darker: #000000;
+             --light: #f9fafb;
+             --lighter: #ffffff;
+             --gray: #6b7280;
+             --gray-light: #f3f4f6;
+             --glass: rgba(255, 255, 255, 0.08);
+             --glass-dark: rgba(0, 0, 0, 0.08);
+             --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+             --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+             --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+             --shadow-2xl: 0 50px 100px -20px rgba(0, 0, 0, 0.1);
+             --border: 1px solid rgba(255, 255, 255, 0.08);
+             --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+             --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+             --gradient-dark: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+         }
+        
+                 body {
+             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+             background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 50%, #e5e7eb 100%);
+             color: var(--dark);
+             line-height: 1.7;
+             overflow-x: hidden;
+             min-height: 100vh;
+             font-weight: 400;
+         }
+        
+                 /* Modern Background */
+         .bg-animation {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             z-index: -1;
+             background: 
+                 radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+                 radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
+                 radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.03) 0%, transparent 50%),
+                 linear-gradient(135deg, #fafafa 0%, #f5f5f5 50%, #e5e7eb 100%);
+         }
+        
+                 /* Navigation */
+         .navbar {
+             background: rgba(255, 255, 255, 0.98);
+             backdrop-filter: blur(30px);
+             border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+             padding: 1.25rem 0;
+             position: sticky;
+             top: 0;
+             z-index: 1000;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+         }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+                 .nav-logo {
+             font-size: 2rem;
+             font-weight: 900;
+             background: var(--gradient-primary);
+             -webkit-background-clip: text;
+             -webkit-text-fill-color: transparent;
+             background-clip: text;
+             text-decoration: none;
+             display: flex;
+             align-items: center;
+             gap: 0.75rem;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             letter-spacing: -0.025em;
+         }
+         
+         .nav-logo:hover {
+             transform: scale(1.02);
+             filter: brightness(1.1);
+         }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+                 .nav-menu a {
+             text-decoration: none;
+             color: var(--dark);
+             font-weight: 600;
+             padding: 0.75rem 1.5rem;
+             border-radius: 16px;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             position: relative;
+             font-size: 0.95rem;
+             letter-spacing: -0.01em;
+         }
+         
+         .nav-menu a:hover {
+             background: var(--gradient-primary);
+             color: white;
+             transform: translateY(-1px);
+             box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+         }
+        
+                 /* Main Chat Container */
+         .main-container {
+             max-width: 1200px;
+             margin: 0 auto;
+             padding: 3rem 2rem;
+             min-height: calc(100vh - 100px);
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+         }
+        
+                 /* Chat Section */
+         .chat-section {
+             background: rgba(255, 255, 255, 0.98);
+             backdrop-filter: blur(40px);
+             border-radius: 32px;
+             box-shadow: var(--shadow-2xl);
+             overflow: hidden;
+             border: 1px solid rgba(0, 0, 0, 0.08);
+             animation: slideInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+             max-width: 1000px;
+             margin: 0 auto;
+             width: 100%;
+             position: relative;
+         }
+         
+         .chat-section::before {
+             content: '';
+             position: absolute;
+             top: 0;
+             left: 0;
+             right: 0;
+             height: 1px;
+             background: var(--gradient-primary);
+             opacity: 0.3;
+         }
+        
+                 .chat-header {
+             background: var(--gradient-primary);
+             padding: 2.5rem 2rem;
+             text-align: center;
+             color: white;
+             position: relative;
+             overflow: hidden;
+         }
+         
+         .chat-header::before {
+             content: '';
+             position: absolute;
+             top: -50%;
+             left: -50%;
+             width: 200%;
+             height: 200%;
+             background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+             animation: rotate 20s linear infinite;
+         }
+        
+                 .chat-header h2 {
+             font-size: 2.25rem;
+             font-weight: 800;
+             margin-bottom: 0.75rem;
+             position: relative;
+             z-index: 1;
+             letter-spacing: -0.025em;
+         }
+        
+                 .chat-header p {
+             opacity: 0.95;
+             font-size: 1.1rem;
+             font-weight: 500;
+             position: relative;
+             z-index: 1;
+         }
+        
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 70vh;
+            min-height: 600px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: white;
+        }
+        
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            max-width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+                 .message-avatar {
+             width: 52px;
+             height: 52px;
+             border-radius: 50%;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             font-weight: 700;
+             color: white;
+             font-size: 1.3rem;
+             flex-shrink: 0;
+             box-shadow: var(--shadow-lg);
+             border: 2px solid rgba(255, 255, 255, 0.2);
+         }
+        
+                 .message.user .message-avatar {
+             background: var(--gradient-primary);
+         }
+         
+         .message.ai .message-avatar {
+             background: var(--gradient-secondary);
+         }
+        
+                 .message-content {
+             background: var(--light);
+             padding: 1.75rem;
+             border-radius: 24px;
+             max-width: 80%;
+             box-shadow: var(--shadow-lg);
+             border: 1px solid rgba(0, 0, 0, 0.06);
+             position: relative;
+             backdrop-filter: blur(10px);
+         }
+        
+                 .message.user .message-content {
+             background: var(--gradient-primary);
+             color: white;
+             border: none;
+             box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+         }
+        
+        .message.ai .message-content {
+            background: white;
+            color: var(--dark);
+        }
+        
+        .chat-input {
+            padding: 2rem;
+            background: var(--light);
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+                 .chat-input input {
+             flex: 1;
+             padding: 1.25rem 1.75rem;
+             border: 2px solid rgba(0, 0, 0, 0.08);
+             border-radius: 20px;
+             font-size: 1rem;
+             outline: none;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             background: white;
+             font-weight: 500;
+         }
+        
+                 .chat-input input:focus {
+             border-color: var(--primary);
+             box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+             transform: translateY(-1px);
+         }
+        
+                 .chat-input button {
+             padding: 1.25rem 2.5rem;
+             background: var(--gradient-primary);
+             color: white;
+             border: none;
+             border-radius: 20px;
+             font-size: 1rem;
+             cursor: pointer;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             font-weight: 700;
+             letter-spacing: -0.01em;
+             position: relative;
+             overflow: hidden;
+         }
+         
+         .chat-input button::before {
+             content: '';
+             position: absolute;
+             top: 0;
+             left: -100%;
+             width: 100%;
+             height: 100%;
+             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+             transition: left 0.5s;
+         }
+        
+                 .chat-input button:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+         }
+         
+         .chat-input button:hover::before {
+             left: 100%;
+         }
+        
+                 /* Whitepaper Modal */
+         .modal {
+             display: none;
+             position: fixed;
+             z-index: 2000;
+             left: 0;
+             top: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.6);
+             backdrop-filter: blur(20px);
+             animation: fadeIn 0.3s ease;
+         }
+        
+                 .modal-content {
+             background-color: white;
+             margin: 3% auto;
+             padding: 0;
+             border-radius: 32px;
+             width: 90%;
+             max-width: 1200px;
+             max-height: 90vh;
+             overflow-y: auto;
+             box-shadow: var(--shadow-2xl);
+             animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             border: 1px solid rgba(0, 0, 0, 0.08);
+         }
+        
+                 .modal-header {
+             background: var(--gradient-primary);
+             color: white;
+             padding: 2.5rem 2rem;
+             border-radius: 32px 32px 0 0;
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             position: relative;
+             overflow: hidden;
+         }
+         
+         .modal-header::before {
+             content: '';
+             position: absolute;
+             top: -50%;
+             left: -50%;
+             width: 200%;
+             height: 200%;
+             background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+             animation: rotate 25s linear infinite;
+         }
+        
+                 .modal-header h2 {
+             font-size: 2.25rem;
+             font-weight: 800;
+             position: relative;
+             z-index: 1;
+             letter-spacing: -0.025em;
+         }
+        
+                 .close {
+             color: white;
+             font-size: 2rem;
+             font-weight: bold;
+             cursor: pointer;
+             background: none;
+             border: none;
+             padding: 0;
+             width: 48px;
+             height: 48px;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             border-radius: 50%;
+             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+             position: relative;
+             z-index: 1;
+         }
+        
+                 .close:hover {
+             background: rgba(255, 255, 255, 0.2);
+             transform: scale(1.1);
+         }
+        
+                 .modal-body {
+             padding: 3.5rem;
+         }
+        
+        /* Whitepaper Content */
+        .whitepaper-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+                 .whitepaper-content h3 {
+             font-size: 2rem;
+             font-weight: 800;
+             margin: 3.5rem 0 2rem 0;
+             color: var(--dark);
+             display: flex;
+             align-items: center;
+             gap: 0.75rem;
+             letter-spacing: -0.025em;
+         }
+        
+                 .whitepaper-content p {
+             margin-bottom: 1.75rem;
+             line-height: 1.8;
+             color: var(--gray);
+             font-size: 1.15rem;
+             font-weight: 400;
+         }
+        
+        .whitepaper-content ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        .whitepaper-content li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+                 .tech-specs {
+             background: linear-gradient(135deg, #fafafa, white);
+             border-radius: 24px;
+             padding: 2.5rem;
+             margin: 2.5rem 0;
+             border: 1px solid rgba(0, 0, 0, 0.06);
+             box-shadow: var(--shadow-lg);
+             backdrop-filter: blur(10px);
+         }
+        
+                 .tech-specs h4 {
+             margin-bottom: 2rem;
+             color: var(--dark);
+             font-size: 1.4rem;
+             font-weight: 700;
+             letter-spacing: -0.01em;
+         }
+        
+        .tech-specs table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .tech-specs th,
+        .tech-specs td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+                 .tech-specs th {
+             font-weight: 700;
+             color: var(--dark);
+             background: rgba(124, 58, 237, 0.08);
+         }
+        
+                 /* Charts */
+         .chart-container {
+             background: white;
+             border-radius: 24px;
+             padding: 2.5rem;
+             margin: 2.5rem 0;
+             border: 1px solid rgba(0, 0, 0, 0.06);
+             box-shadow: var(--shadow-xl);
+             backdrop-filter: blur(10px);
+         }
+        
+                 .chart-container h4 {
+             margin-bottom: 2rem;
+             color: var(--dark);
+             font-size: 1.4rem;
+             font-weight: 700;
+             text-align: center;
+             letter-spacing: -0.01em;
+         }
+        
+                 .chart-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+             gap: 2rem;
+             margin: 2rem 0;
+         }
+
+         /* Dashboard Styles */
+         .dashboard-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+             gap: 1.5rem;
+             margin: 2rem 0;
+         }
+
+         .dashboard-card {
+             background: white;
+             border-radius: 16px;
+             padding: 1.5rem;
+             border: 1px solid rgba(0, 0, 0, 0.06);
+             box-shadow: var(--shadow-lg);
+             backdrop-filter: blur(10px);
+         }
+
+         .dashboard-card h3 {
+             margin-bottom: 1rem;
+             color: var(--dark);
+             font-size: 1.2rem;
+             font-weight: 700;
+             display: flex;
+             align-items: center;
+             gap: 0.5rem;
+         }
+
+         .metric {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             padding: 0.75rem 0;
+             border-bottom: 1px solid var(--gray-light);
+         }
+
+         .metric:last-child {
+             border-bottom: none;
+         }
+
+         .metric .label {
+             color: var(--gray);
+             font-weight: 500;
+             font-size: 0.95rem;
+         }
+
+         .metric .value {
+             color: var(--dark);
+             font-weight: 700;
+             font-size: 1rem;
+             font-family: 'Courier New', monospace;
+         }
+
+         .dashboard-actions {
+             display: flex;
+             gap: 1rem;
+             margin-top: 2rem;
+             justify-content: center;
+         }
+
+         .refresh-btn, .reset-btn {
+             padding: 0.75rem 1.5rem;
+             border: none;
+             border-radius: 12px;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.3s ease;
+             font-size: 0.95rem;
+         }
+
+         .refresh-btn {
+             background: var(--gradient-primary);
+             color: white;
+         }
+
+         .reset-btn {
+             background: var(--gradient-secondary);
+             color: white;
+         }
+
+         .refresh-btn:hover, .reset-btn:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+         }
+        
+                 /* Animations */
+         @keyframes fadeInUp {
+             from {
+                 opacity: 0;
+                 transform: translateY(30px);
+             }
+             to {
+                 opacity: 1;
+                 transform: translateY(0);
+             }
+         }
+         
+         @keyframes slideInUp {
+             from {
+                 opacity: 0;
+                 transform: translateY(50px);
+             }
+             to {
+                 opacity: 1;
+                 transform: translateY(0);
+             }
+         }
+         
+         @keyframes fadeIn {
+             from { opacity: 0; }
+             to { opacity: 1; }
+         }
+         
+         @keyframes rotate {
+             from { transform: rotate(0deg); }
+             to { transform: rotate(360deg); }
+         }
+         
+         @keyframes float {
+             0%, 100% { transform: translateY(0px); }
+             50% { transform: translateY(-10px); }
+         }
+         
+         @keyframes pulse {
+             0%, 100% { opacity: 1; }
+             50% { opacity: 0.7; }
+         }
+        
+        /* Markdown styling */
+        .message.ai .message-content h1,
+        .message.ai .message-content h2,
+        .message.ai .message-content h3,
+        .message.ai .message-content h4,
+        .message.ai .message-content h5,
+        .message.ai .message-content h6 {
+            margin: 1rem 0 0.5rem 0;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .message.ai .message-content h1 { font-size: 1.5rem; }
+        .message.ai .message-content h2 { font-size: 1.3rem; }
+        .message.ai .message-content h3 { font-size: 1.2rem; }
+        
+        .message.ai .message-content p {
+            margin: 0.5rem 0;
+            line-height: 1.6;
+        }
+        
+        .message.ai .message-content ul,
+        .message.ai .message-content ol {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .message.ai .message-content li {
+            margin: 0.3rem 0;
+            line-height: 1.6;
+        }
+        
+        .message.ai .message-content code {
+            background: var(--light);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        
+        .message.ai .message-content pre {
+            background: var(--darker);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border: 1px solid var(--gray-light);
+        }
+        
+        .message.ai .message-content pre code {
+            background: none;
+            padding: 0;
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .typing {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 20px;
+            max-width: 70%;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .chat-container {
+                height: 60vh;
+                min-height: 500px;
+            }
+            
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            
+            .modal-body {
+                padding: 2rem;
+            }
+            
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+        }
+    </style>
+</head>
+<body>
+    <!-- Clean Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                🎩 Hatty
+            </a>
+                         <ul class="nav-menu">
+                 <li><a href="#" onclick="showDashboard()">📊 Dashboard</a></li>
+                 <li><a href="#" onclick="showWhitepaper()">📄 Whitepaper</a></li>
+                 <li><a href="#" onclick="showDownloads()">🚀 Downloads</a></li>
+                 <li><a href="#" onclick="showAbout()">ℹ️ About</a></li>
+             </ul>
+        </div>
+    </nav>
+
+    <!-- Main Chat Container -->
+    <div class="main-container">
+        <!-- Chat Section -->
+        <section class="chat-section">
+            <div class="chat-header">
+                <h2>🎩 Hatty AI Assistant</h2>
+                <p>Distributed Intelligence Network</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="message-avatar">V</div>
+                        <div class="message-content">
+                            Hello! I'm Hatty AI, your blockchain and programming assistant. How can I help you today?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type your message here..." />
+                    <button onclick="sendMessage()" id="sendButton">Send</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Whitepaper Modal -->
+    <div id="whitepaperModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📄 Hatty Whitepaper</h2>
+                <button class="close" onclick="closeModal('whitepaperModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="whitepaper-content">
+                    <h3>🎩 Executive Summary</h3>
+                    <p>Hatty is a revolutionary blockchain platform that combines traditional blockchain technology with artificial intelligence through a unique Proof-of-Useful-Work (POUW) consensus mechanism. Instead of solving arbitrary mathematical puzzles, Hatty miners contribute to real AI training tasks, creating a distributed intelligence network that grows more powerful with each participant.</p>
+                    
+                    <h3>🔬 Technical Architecture</h3>
+                    <p>Hatty employs a hybrid architecture consisting of a Rust-based blockchain core and a JavaScript AI layer. This design enables high-performance transaction processing while maintaining the flexibility needed for dynamic AI model training and adaptation.</p>
+                    
+                    <div class="tech-specs">
+                        <h4>Technical Specifications</h4>
+                        <table>
+                            <tr>
+                                <th>Component</th>
+                                <th>Technology</th>
+                                <th>Purpose</th>
+                            </tr>
+                            <tr>
+                                <td>Blockchain Core</td>
+                                <td>Rust</td>
+                                <td>High-performance transaction processing</td>
+                            </tr>
+                            <tr>
+                                <td>AI Layer</td>
+                                <td>JavaScript/Node.js</td>
+                                <td>Dynamic AI model training and inference</td>
+                            </tr>
+                            <tr>
+                                <td>Consensus</td>
+                                <td>Proof-of-Useful-Work (POUW)</td>
+                                <td>AI training tasks instead of hashing</td>
+                            </tr>
+                            <tr>
+                                <td>Model Scaling</td>
+                                <td>Dynamic (3B to 1T+ parameters)</td>
+                                <td>Grows with network participation</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>🤖 AI Model Growth & Scaling</h3>
+                    <p>The Hatty AI model dynamically scales based on network participation, creating a truly distributed intelligence system. As more miners join the network, the AI model becomes exponentially more powerful.</p>
+                    
+                    <div class="chart-grid">
+                        <div class="chart-container">
+                            <h4>AI Model Parameters vs Miners</h4>
+                            <canvas id="modelGrowthChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Computing Power Distribution</h4>
+                            <canvas id="computingPowerChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Network Growth Projections</h4>
+                        <canvas id="networkGrowthChart" width="800" height="400"></canvas>
+                    </div>
+                    
+                    <h3>💰 Economic Model</h3>
+                    <p>Hatty implements a fair and sustainable economic model with a 30% individual reward for puzzle solvers and 70% distributed among all miners based on their computing contribution to the ecosystem. This ensures both individual incentive and collective network growth.</p>
+                    
+                    <h4>🏦 Project Wallets & Fee Structure</h4>
+                    <p>Hatty uses a transparent fee structure with dedicated wallets for different purposes:</p>
+                    <ul>
+                        <li><strong>Transaction Fee:</strong> 0.5% on all transactions</li>
+                        <li><strong>AI Query Fee:</strong> 0.000001 Hatty per AI query</li>
+                    </ul>
+                    
+                    <div class="tech-specs">
+                        <h4>Project Wallets</h4>
+                        <table>
+                            <tr>
+                                <th>Purpose</th>
+                                <th>Wallet Address</th>
+                                <th>Funding Source</th>
+                            </tr>
+                            <tr>
+                                <td>Rewards Distribution</td>
+                                <td><code>0xF0A846b71FF8fB64038F196c116B82Cc93D1d2fB</code></td>
+                                <td>90% of AI query fees + 70% of transaction fees</td>
+                            </tr>
+                            <tr>
+                                <td>Maintenance & Development</td>
+                                <td><code>0x248157003f621E9986795d892c45C8E4f2E27007</code></td>
+                                <td>10% of AI query fees + 30% of transaction fees</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>🎯 Use Cases</h3>
+                    <ul>
+                        <li><strong>Distributed AI Training:</strong> Collaborative model training across the network</li>
+                        <li><strong>Code Generation:</strong> AI-powered programming assistance</li>
+                        <li><strong>Data Processing:</strong> Distributed computation for large datasets</li>
+                        <li><strong>Smart Contracts:</strong> AI-enhanced blockchain applications</li>
+                        <li><strong>Decentralized Applications:</strong> AI-powered dApps</li>
+                    </ul>
+                    
+                    <h3>🚀 Network Growth</h3>
+                    <p>With projected valuations of $55M for 10K miners and $550M for 500K miners, Hatty demonstrates strong economic potential. The addition of AI query revenue (0.00001 Hatty per query) further enhances the ecosystem's value proposition.</p>
+                    
+                                         <h3>🔮 Future Vision</h3>
+                     <p>Hatty aims to become the foundation for a new era of distributed artificial intelligence, where blockchain technology and AI work together to create a more intelligent, efficient, and equitable digital world.</p>
+                     
+                     <h3>💻 Code Contribution & Rewards System</h3>
+                     <p>The Hatty platform includes a comprehensive system for developers to contribute code projects, libraries, and AI training data while earning rewards through community voting and usage metrics.</p>
+                     
+                     <div class="tech-specs">
+                         <h4>Contribution Categories</h4>
+                         <table>
+                             <tr>
+                                 <th>Category</th>
+                                 <th>Description</th>
+                                 <th>Reward Multiplier</th>
+                             </tr>
+                             <tr>
+                                 <td>AI Training Data</td>
+                                 <td>High-quality datasets, code examples, documentation</td>
+                                 <td>1.5x</td>
+                             </tr>
+                             <tr>
+                                 <td>Core Libraries</td>
+                                 <td>Blockchain utilities, AI tools, mining optimizations</td>
+                                 <td>2.0x</td>
+                             </tr>
+                             <tr>
+                                 <td>Smart Contracts</td>
+                                 <td>DeFi protocols, governance contracts, dApps</td>
+                                 <td>2.5x</td>
+                             </tr>
+                             <tr>
+                                 <td>AI Models</td>
+                                 <td>Specialized models, fine-tuned versions, new architectures</td>
+                                 <td>3.0x</td>
+                             </tr>
+                             <tr>
+                                 <td>Infrastructure</td>
+                                 <td>Network tools, monitoring systems, security enhancements</td>
+                                 <td>1.8x</td>
+                             </tr>
+                         </table>
+                     </div>
+                     
+                     <h4>🎯 How to Contribute Code Projects</h4>
+                     <ol>
+                         <li><strong>Project Submission:</strong> Developers submit their code projects through the Hatty contribution portal with detailed documentation, use cases, and testing results.</li>
+                         <li><strong>Quality Assessment:</strong> Automated systems evaluate code quality, security, performance, and compatibility with the Hatty ecosystem.</li>
+                         <li><strong>Community Review:</strong> Submitted projects undergo peer review by other developers and community members.</li>
+                         <li><strong>Voting Phase:</strong> The community votes on projects based on utility, innovation, and potential impact.</li>
+                         <li><strong>Integration & Rewards:</strong> Approved projects are integrated into the Hatty ecosystem, and contributors receive rewards.</li>
+                     </ol>
+                     
+                     <h4>🗳️ Voting Mechanism</h4>
+                     <p>The Hatty voting system ensures fair and democratic project selection while preventing manipulation through sophisticated consensus mechanisms.</p>
+                     
+                     <div class="chart-container">
+                         <h4>Voting Power Distribution</h4>
+                         <canvas id="votingPowerChart" width="400" height="300"></canvas>
+                     </div>
+                     
+                     <div class="tech-specs">
+                         <h4>Voting System Specifications</h4>
+                         <table>
+                             <tr>
+                                 <th>Component</th>
+                                 <th>Description</th>
+                                 <th>Weight</th>
+                             </tr>
+                             <tr>
+                                 <td>Mining Power</td>
+                                 <td>Votes based on computing contribution to network</td>
+                                 <td>40%</td>
+                             </tr>
+                             <tr>
+                                 <td>Stake Weight</td>
+                                 <td>Votes based on Hatty token holdings</td>
+                                 <td>30%</td>
+                             </tr>
+                             <tr>
+                                 <td>Reputation Score</td>
+                                 <td>Votes based on previous successful contributions</td>
+                                 <td>20%</td>
+                             </tr>
+                             <tr>
+                                 <td>Expert Panel</td>
+                                 <td>Votes from recognized technical experts</td>
+                                 <td>10%</td>
+                             </tr>
+                         </table>
+                     </div>
+                     
+                     <h4>💰 Reward Distribution for Contributors</h4>
+                     <p>Contributors receive rewards based on multiple factors including project quality, community adoption, and ongoing maintenance.</p>
+                     
+                     <div class="chart-container">
+                         <h4>Contribution Reward Structure</h4>
+                         <canvas id="contributionRewardsChart" width="400" height="300"></canvas>
+                     </div>
+                     
+                     <div class="tech-specs">
+                         <h4>Reward Calculation Formula</h4>
+                         <p><strong>Total Reward = Base Reward × Quality Multiplier × Adoption Multiplier × Category Multiplier</strong></p>
+                         <ul>
+                             <li><strong>Base Reward:</strong> 1-10 Hatty tokens depending on project complexity</li>
+                             <li><strong>Quality Multiplier:</strong> 0.5x to 2.0x based on code quality, documentation, and testing</li>
+                             <li><strong>Adoption Multiplier:</strong> 1.0x to 3.0x based on community usage and positive feedback</li>
+                             <li><strong>Category Multiplier:</strong> 1.0x to 3.0x based on contribution category (see table above)</li>
+                         </ul>
+                         <p><em>Note: Rewards are carefully calibrated to be sustainable with the total supply of 10,500,000 Hatty coins.</em></p>
+                     </div>
+                     
+                     <h4>🔄 Ongoing Rewards & Maintenance</h4>
+                     <ul>
+                         <li><strong>Usage Rewards:</strong> Contributors receive 5% of transaction fees (0.5% fee rate) when their code is used</li>
+                         <li><strong>Maintenance Rewards:</strong> Ongoing updates and bug fixes earn additional tokens</li>
+                         <li><strong>Community Rewards:</strong> Helping other developers and providing support earns reputation points</li>
+                         <li><strong>Innovation Bonuses:</strong> Breakthrough projects receive special bonuses and recognition</li>
+                     </ul>
+                     
+                     <h4>🛡️ Anti-Gaming Mechanisms</h4>
+                     <p>To prevent manipulation and ensure quality, the system includes several safeguards:</p>
+                     <ul>
+                         <li><strong>Reputation System:</strong> Contributors build reputation over time through successful projects</li>
+                         <li><strong>Vote Weighting:</strong> New accounts have limited voting power until they establish credibility</li>
+                         <li><strong>Quality Gates:</strong> Automated testing and security scanning prevent low-quality submissions</li>
+                         <li><strong>Community Oversight:</strong> Expert panels and community moderators review suspicious activity</li>
+                         <li><strong>Penalty System:</strong> Malicious or low-quality contributions result in reputation loss and reduced rewards</li>
+                     </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Downloads Modal -->
+    <div id="downloadsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🚀 Download Hatty</h2>
+                <button class="close" onclick="closeModal('downloadsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="whitepaper-content">
+                    <h3>📦 Complete Mining Package</h3>
+                    <p><strong>Important:</strong> The mining manager alone is not sufficient for mining. You need the complete package with all dependencies.</p>
+                    
+                    <div class="chart-grid">
+                        <div class="chart-container" style="grid-column: 1 / -1;">
+                            <h4>🎩 Hatty Complete Mining Package</h4>
+                            <p><strong>This is the ONLY download you need</strong> - a complete mining solution with everything required to start mining Hatty tokens and contribute to the AI network.</p>
+                            
+                            <div style="margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                                <h5>📋 Package Contents:</h5>
+                                <ul style="margin: 10px 0;">
+                                    <li><strong>Mining Manager:</strong> Terminal-based interface for mining control</li>
+                                    <li><strong>Mining Engine:</strong> Background miner and interactive mining scripts</li>
+                                    <li><strong>Wallet Tools:</strong> Management, backup, and monitoring</li>
+                                    <li><strong>Status Monitoring:</strong> Real-time mining and balance tracking</li>
+                                    <li><strong>AI Integration:</strong> Training participation and model contribution</li>
+                                    <li><strong>Documentation:</strong> Complete guides and troubleshooting</li>
+                                    <li><strong>Installation Scripts:</strong> Automated setup and configuration</li>
+                                </ul>
+                            </div>
+                            
+                            <button onclick="downloadPackage()" style="background: var(--secondary); color: white; padding: 1rem 2rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 1.1rem;">Download Complete Package</button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3>🔧 Prerequisites & Installation</h3>
+                        <p>Before downloading, ensure you have the following installed:</p>
+                        
+                        <div class="chart-grid">
+                            <div class="chart-container">
+                                <h4>📦 Node.js (Required)</h4>
+                                <p>JavaScript runtime environment for running the mining system.</p>
+                                <ul style="margin: 10px 0;">
+                                    <li><strong>Version:</strong> 18.x LTS or higher</li>
+                                    <li><strong>Download:</strong> <a href="https://nodejs.org/" target="_blank" style="color: var(--primary);">https://nodejs.org/</a></li>
+                                    <li><strong>Choose:</strong> LTS version (recommended)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h4>🔧 Git (Required)</h4>
+                                <p>Version control system for managing code and dependencies.</p>
+                                <ul style="margin: 10px 0;">
+                                    <li><strong>Version:</strong> 2.x or higher</li>
+                                    <li><strong>Download:</strong> <a href="https://git-scm.com/" target="_blank" style="color: var(--primary);">https://git-scm.com/</a></li>
+                                    <li><strong>Platform:</strong> Windows, macOS, Linux</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h4>💻 System Requirements</h4>
+                                <p>Minimum hardware and software requirements.</p>
+                                <ul style="margin: 10px 0;">
+                                    <li><strong>OS:</strong> Windows 10/11 (optimized)</li>
+                                    <li><strong>CPU:</strong> Multi-core (4+ cores recommended)</li>
+                                    <li><strong>RAM:</strong> 4GB minimum, 8GB recommended</li>
+                                    <li><strong>Storage:</strong> 1GB free space</li>
+                                    <li><strong>Network:</strong> Stable internet connection</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h4>⚡ PM2 (Auto-installed)</h4>
+                                <p>Process manager for running mining in background.</p>
+                                <ul style="margin: 10px 0;">
+                                    <li><strong>Installation:</strong> Automatic during setup</li>
+                                    <li><strong>Command:</strong> <code>npm install -g pm2</code></li>
+                                    <li><strong>Purpose:</strong> Background process management</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                            <h4>🚀 Installation Steps</h4>
+                            <ol style="margin: 10px 0;">
+                                <li><strong>Install Prerequisites:</strong> Download and install Node.js and Git</li>
+                                <li><strong>Download Package:</strong> Get the complete Hatty mining package</li>
+                                <li><strong>Extract Files:</strong> Extract to a folder on your computer</li>
+                                <li><strong>Run Installer:</strong> Execute <code>install-complete.bat</code></li>
+                                <li><strong>Follow Setup:</strong> Complete the installation wizard</li>
+                                <li><strong>Start Mining:</strong> Run <code>start-mining-manager-ts.bat</code></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+         <!-- Dashboard Modal -->
+     <div id="dashboardModal" class="modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h2>📊 Hatty AI Dashboard</h2>
+                 <button class="close" onclick="closeModal('dashboardModal')">&times;</button>
+             </div>
+             <div class="modal-body">
+                 <div class="whitepaper-content">
+                     <div class="dashboard-grid">
+                                                   <!-- Network Status -->
+                          <div class="dashboard-card">
+                              <h3>🌐 Network Status</h3>
+                              <div class="metric">
+                                  <span class="label">Status:</span>
+                                  <span class="value" style="color: #ef4444;">⏸️ Not Active</span>
+                              </div>
+                              <div class="metric">
+                                  <span class="label">Total Blocks:</span>
+                                  <span class="value" id="totalBlocks">0</span>
+                              </div>
+                              <div class="metric">
+                                  <span class="label">Active Miners:</span>
+                                  <span class="value" id="activeMiners">0</span>
+                              </div>
+                              <div class="metric">
+                                  <span class="label">Network Hashrate:</span>
+                                  <span class="value" id="networkHashrate">0 H/s</span>
+                              </div>
+                          </div>
+
+                         <!-- AI Model -->
+                         <div class="dashboard-card">
+                             <h3>🤖 AI Model</h3>
+                             <div class="metric">
+                                 <span class="label">Parameters:</span>
+                                 <span class="value" id="modelParameters">3.0B</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Total Queries:</span>
+                                 <span class="value" id="totalQueries">0</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Response Time:</span>
+                                 <span class="value" id="avgResponseTime">0ms</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Model Version:</span>
+                                 <span class="value" id="modelVersion">1.0.0</span>
+                             </div>
+                         </div>
+
+                         <!-- Storage -->
+                         <div class="dashboard-card">
+                             <h3>💾 Storage</h3>
+                             <div class="metric">
+                                 <span class="label">Total Used:</span>
+                                 <span class="value" id="totalStorage">0 B</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Blockchain Size:</span>
+                                 <span class="value" id="blockchainSize">0 B</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">AI Model Size:</span>
+                                 <span class="value" id="aiModelSize">0 B</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Available:</span>
+                                 <span class="value" id="availableStorage">0 B</span>
+                             </div>
+                         </div>
+
+                         <!-- Rewards -->
+                         <div class="dashboard-card">
+                             <h3>💰 Rewards</h3>
+                             <div class="metric">
+                                 <span class="label">Total Distributed:</span>
+                                 <span class="value" id="totalRewards">0</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Blocks Mined:</span>
+                                 <span class="value" id="blocksMined">0</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Avg Reward/Block:</span>
+                                 <span class="value" id="avgReward">20</span>
+                             </div>
+                             <div class="metric">
+                                 <span class="label">Circulating Supply:</span>
+                                 <span class="value" id="circulatingSupply">0</span>
+                             </div>
+                         </div>
+                     </div>
+
+                     <!-- Real-time Charts -->
+                     <div class="chart-container">
+                         <h4>📈 Network Growth</h4>
+                         <canvas id="networkGrowthChart" width="800" height="400"></canvas>
+                     </div>
+
+                     <div class="chart-grid">
+                         <div class="chart-container">
+                             <h4>🤖 AI Model Performance</h4>
+                             <canvas id="aiPerformanceChart" width="400" height="300"></canvas>
+                         </div>
+                         <div class="chart-container">
+                             <h4>💾 Storage Distribution</h4>
+                             <canvas id="storageChart" width="400" height="300"></canvas>
+                         </div>
+                     </div>
+
+                                           <div class="dashboard-actions">
+                          <button onclick="refreshDashboard()" class="refresh-btn">🔄 Refresh Data</button>
+                      </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+     <!-- About Modal -->
+     <div id="aboutModal" class="modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h2>ℹ️ About Hatty</h2>
+                 <button class="close" onclick="closeModal('aboutModal')">&times;</button>
+             </div>
+             <div class="modal-body">
+                 <div class="whitepaper-content">
+                     <h3>🎩 What is Hatty?</h3>
+                     <p>Hatty is an AI-powered blockchain platform that revolutionizes the way we think about cryptocurrency mining and artificial intelligence. Instead of wasting computational power on arbitrary mathematical puzzles, Hatty miners contribute to real AI training tasks, creating a distributed intelligence network that benefits everyone.</p>
+                     
+                     <h3>🚀 Key Innovations</h3>
+                     <ul>
+                         <li><strong>Proof-of-Useful-Work (POUW):</strong> Miners solve real AI problems instead of arbitrary hashing</li>
+                         <li><strong>Distributed Intelligence:</strong> The AI model grows with network participation</li>
+                         <li><strong>Fair Rewards:</strong> 30% individual + 70% distributed based on contribution</li>
+                         <li><strong>Dynamic Scaling:</strong> AI model scales from 3B to 1T+ parameters</li>
+                         <li><strong>Real Applications:</strong> Code generation, data processing, smart contracts</li>
+                     </ul>
+                     
+                     <h3>🎯 Mission</h3>
+                     <p>To create a more intelligent, efficient, and equitable digital world by combining blockchain technology with distributed artificial intelligence.</p>
+                     
+                     <h3>📞 Contact</h3>
+                     <p>Join the Hatty community and be part of the AI blockchain revolution!</p>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+    <script>
+        // Chat functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        let isTyping = false;
+
+        // Configure marked for markdown rendering
+        marked.setOptions({
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    try {
+                        return hljs.highlight(code, { language: lang }).value;
+                    } catch (err) {}
+                }
+                return hljs.highlightAuto(code).value;
+            },
+            breaks: true,
+            gfm: true
+        });
+
+        // Add message to chat
+        function addMessage(sender, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' ? 'U' : 'V';
+            
+            let formattedContent = content;
+            if (sender === 'ai') {
+                formattedContent = marked.parse(content);
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">${formattedContent}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            if (sender === 'ai') {
+                messageDiv.querySelectorAll('pre code').forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+            }
+        }
+
+        // Show typing indicator
+        function showTyping() {
+            if (isTyping) return;
+            isTyping = true;
+            
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <div class="message-avatar">V</div>
+                <div class="typing">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Hide typing indicator
+        function hideTyping() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            isTyping = false;
+        }
+
+        // Send message function
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || isTyping) return;
+
+            messageInput.disabled = true;
+            sendButton.disabled = true;
+
+            addMessage('user', message);
+            messageInput.value = '';
+
+            showTyping();
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                hideTyping();
+                addMessage('ai', data.response);
+
+            } catch (error) {
+                console.error('Error:', error);
+                hideTyping();
+                addMessage('ai', 'Sorry, I encountered an error. Please try again.');
+            } finally {
+                messageInput.disabled = false;
+                sendButton.disabled = false;
+                messageInput.focus();
+            }
+        }
+
+        // Enter key support
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+                 // Modal functions
+         function showDashboard() {
+             document.getElementById('dashboardModal').style.display = 'block';
+             loadDashboardData();
+             createDashboardCharts();
+         }
+
+         function showWhitepaper() {
+             document.getElementById('whitepaperModal').style.display = 'block';
+             createCharts();
+         }
+
+         function showDownloads() {
+             document.getElementById('downloadsModal').style.display = 'block';
+         }
+
+         function showAbout() {
+             document.getElementById('aboutModal').style.display = 'block';
+         }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Create charts for whitepaper
+        function createCharts() {
+            // AI Model Growth Chart
+            const modelCtx = document.getElementById('modelGrowthChart').getContext('2d');
+            new Chart(modelCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1K', '10K', '100K', '500K', '1M', '5M'],
+                    datasets: [{
+                        label: 'AI Model Parameters (Billions)',
+                        data: [3, 30, 300, 1500, 3000, 15000],
+                                                 borderColor: '#7c3aed',
+                         backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Parameters (Billions)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Number of Miners'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Computing Power Distribution Chart
+            const powerCtx = document.getElementById('computingPowerChart').getContext('2d');
+            new Chart(powerCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['AI Training (70%)', 'Blockchain (20%)', 'Network (10%)'],
+                    datasets: [{
+                        data: [70, 20, 10],
+                                                 backgroundColor: [
+                             '#7c3aed',
+                             '#ec4899',
+                             '#06b6d4'
+                         ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+
+                         // Network Growth Chart
+             const growthCtx = document.getElementById('networkGrowthChart').getContext('2d');
+             new Chart(growthCtx, {
+                 type: 'bar',
+                 data: {
+                     labels: ['10K Miners', '100K Miners', '500K Miners', '1M Miners'],
+                     datasets: [{
+                         label: 'Market Cap (Millions USD)',
+                         data: [55, 250, 550, 1000],
+                         backgroundColor: [
+                             'rgba(124, 58, 237, 0.8)',
+                             'rgba(236, 72, 153, 0.8)',
+                             'rgba(6, 182, 212, 0.8)',
+                             'rgba(16, 185, 129, 0.8)'
+                         ]
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: {
+                         legend: {
+                             position: 'top',
+                         }
+                     },
+                     scales: {
+                         y: {
+                             beginAtZero: true,
+                             title: {
+                                 display: true,
+                                 text: 'Market Cap (Millions USD)'
+                             }
+                         }
+                     }
+                 }
+             });
+
+             // Voting Power Distribution Chart
+             const votingCtx = document.getElementById('votingPowerChart').getContext('2d');
+             new Chart(votingCtx, {
+                 type: 'doughnut',
+                 data: {
+                     labels: ['Mining Power (40%)', 'Stake Weight (30%)', 'Reputation (20%)', 'Expert Panel (10%)'],
+                     datasets: [{
+                         data: [40, 30, 20, 10],
+                         backgroundColor: [
+                             '#7c3aed',
+                             '#ec4899',
+                             '#06b6d4',
+                             '#10b981'
+                         ]
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: {
+                         legend: {
+                             position: 'bottom',
+                         }
+                     }
+                 }
+             });
+
+             // Contribution Rewards Chart
+             const rewardsCtx = document.getElementById('contributionRewardsChart').getContext('2d');
+             new Chart(rewardsCtx, {
+                 type: 'bar',
+                 data: {
+                     labels: ['AI Training Data', 'Core Libraries', 'Smart Contracts', 'AI Models', 'Infrastructure'],
+                     datasets: [{
+                         label: 'Base Reward (Hatty Tokens)',
+                         data: [1.5, 4, 7.5, 12, 3],
+                         backgroundColor: [
+                             'rgba(124, 58, 237, 0.8)',
+                             'rgba(236, 72, 153, 0.8)',
+                             'rgba(6, 182, 212, 0.8)',
+                             'rgba(16, 185, 129, 0.8)',
+                             'rgba(245, 158, 11, 0.8)'
+                         ]
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: {
+                         legend: {
+                             position: 'top',
+                         }
+                     },
+                     scales: {
+                         y: {
+                             beginAtZero: true,
+                             title: {
+                                 display: true,
+                                 text: 'Base Reward (Hatty Tokens)'
+                             }
+                         }
+                     }
+                 }
+             });
+        }
+
+        // Download functions
+        function downloadPackage() {
+            const packageInfo = {
+                name: "Hatty Complete Mining Package",
+                size: "1.2 MB",
+                files: 28,
+                directories: 4,
+                features: [
+                    "🎩 Hatty Mining Manager (JavaScript & TypeScript)",
+                    "⛏️ Background Mining System", 
+                    "🔄 Interactive Mining Scripts",
+                    "💰 Wallet Management Tools",
+                    "📊 Balance & Status Monitoring",
+                    "🤖 AI Training Integration",
+                    "🎯 Reward Distribution System",
+                    "📈 Project Valuation Tools",
+                    "📖 Comprehensive Documentation",
+                    "🚀 Easy Installation Scripts",
+                    "🪟 Windows Batch Files",
+                    "⚙️ Complete Setup Wizard"
+                ],
+                contents: [
+                    "Core Mining Tools (Mining Manager, Background Miner, Interactive Scripts)",
+                    "Wallet & Financial Tools (Balance Checker, Wallet Manager, Backup)",
+                    "Analysis & Monitoring (Status Monitor, Valuation Tools, Logs)",
+                    "AI Integration (Intelligent AI Generator, Training Participation)",
+                    "Configuration Files (package.json, tsconfig.json, mining-config.json)",
+                    "Documentation (README, Guides, System Documentation)",
+                    "Utility Scripts (Batch files, Installation scripts, Setup wizard)",
+                    "Source Code (src/ directory with all components)",
+                    "Data & Logs (Blockchain data, Mining logs, AI models)",
+                    "Installation & Setup (Complete automated installation process)"
+                ]
+            };
+            
+            let message = `🎩 Downloading Hatty Complete Mining Package v1.0.0\n\n`;
+            message += `📦 Package Size: ${packageInfo.size}\n`;
+            message += `📄 Files Included: ${packageInfo.files}\n`;
+            message += `📁 Directories: ${packageInfo.directories}\n\n`;
+            
+            message += `🚀 Key Features:\n`;
+            packageInfo.features.forEach(feature => {
+                message += `• ${feature}\n`;
+            });
+            
+            message += `\n📋 Package Contents:\n`;
+            packageInfo.contents.forEach(content => {
+                message += `• ${content}\n`;
+            });
+            
+            message += `\n💡 This complete package includes everything needed to:\n`;
+            message += `• Start mining Hatty tokens immediately\n`;
+            message += `• Contribute to AI training and network growth\n`;
+            message += `• Manage wallets and monitor rewards\n`;
+            message += `• Analyze project economics and valuations\n`;
+            message += `• Participate in the distributed intelligence network\n`;
+            message += `• Automated installation and setup process\n\n`;
+            
+            message += `🔧 Prerequisites Required:\n`;
+            message += `• Node.js 18.x LTS or higher (https://nodejs.org/)\n`;
+            message += `• Git 2.x or higher (https://git-scm.com/)\n`;
+            message += `• Windows 10/11 (optimized)\n`;
+            message += `• 4GB RAM minimum, 8GB recommended\n`;
+            message += `• Stable internet connection\n\n`;
+            
+            message += `🎯 Ready to join the Hatty revolution!`;
+            
+            alert(message);
+        }
+
+                 // Dashboard functions
+         async function loadDashboardData() {
+             try {
+                 const response = await fetch('/api/dashboard');
+                 const data = await response.json();
+                 
+                 if (data.success) {
+                     updateDashboardUI(data);
+                 } else {
+                     console.error('Failed to load dashboard data:', data.error);
+                 }
+             } catch (error) {
+                 console.error('Error loading dashboard data:', error);
+             }
+         }
+
+         function updateDashboardUI(data) {
+             // Update network metrics
+             document.getElementById('totalBlocks').textContent = data.network.totalBlocks;
+             document.getElementById('activeMiners').textContent = data.network.activeMiners;
+             document.getElementById('networkHashrate').textContent = data.network.networkHashrate;
+             document.getElementById('networkUptime').textContent = data.network.networkUptime + '%';
+
+             // Update AI metrics
+             document.getElementById('modelParameters').textContent = data.ai.modelParameters;
+             document.getElementById('totalQueries').textContent = data.ai.totalQueries;
+             document.getElementById('avgResponseTime').textContent = data.ai.averageResponseTime + 'ms';
+             document.getElementById('modelVersion').textContent = data.ai.modelVersion;
+
+             // Update storage metrics
+             document.getElementById('totalStorage').textContent = data.storage.totalStorageUsed;
+             document.getElementById('blockchainSize').textContent = data.storage.blockchainSize;
+             document.getElementById('aiModelSize').textContent = data.storage.aiModelSize;
+             document.getElementById('availableStorage').textContent = data.storage.availableStorage;
+
+             // Update rewards metrics
+             document.getElementById('totalRewards').textContent = data.rewards.totalRewardsDistributed;
+             document.getElementById('blocksMined').textContent = data.rewards.totalBlocksMined;
+             document.getElementById('avgReward').textContent = data.rewards.averageRewardPerBlock;
+             document.getElementById('circulatingSupply').textContent = data.economy.circulatingSupply;
+         }
+
+         function createDashboardCharts() {
+             // Network Growth Chart
+             const networkCtx = document.getElementById('networkGrowthChart').getContext('2d');
+             new Chart(networkCtx, {
+                 type: 'line',
+                 data: {
+                     labels: ['Genesis', 'Block 1', 'Block 5', 'Block 10', 'Block 50', 'Block 100'],
+                     datasets: [{
+                         label: 'Total Blocks',
+                         data: [1, 2, 6, 11, 51, 101],
+                         borderColor: '#7c3aed',
+                         backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                         tension: 0.4,
+                         fill: true
+                     }, {
+                         label: 'Active Miners',
+                         data: [0, 1, 3, 5, 15, 25],
+                         borderColor: '#ec4899',
+                         backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                         tension: 0.4,
+                         fill: true
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: {
+                         legend: { position: 'top' }
+                     },
+                     scales: {
+                         y: { beginAtZero: true }
+                     }
+                 }
+             });
+
+             // AI Performance Chart
+             const aiCtx = document.getElementById('aiPerformanceChart').getContext('2d');
+             new Chart(aiCtx, {
+                 type: 'doughnut',
+                 data: {
+                     labels: ['AI Training (60%)', 'Query Processing (25%)', 'Model Updates (15%)'],
+                     datasets: [{
+                         data: [60, 25, 15],
+                         backgroundColor: ['#7c3aed', '#ec4899', '#06b6d4']
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: { legend: { position: 'bottom' } }
+                 }
+             });
+
+             // Storage Distribution Chart
+             const storageCtx = document.getElementById('storageChart').getContext('2d');
+             new Chart(storageCtx, {
+                 type: 'bar',
+                 data: {
+                     labels: ['Blockchain', 'AI Model', 'Miner Data', 'Available'],
+                     datasets: [{
+                         label: 'Storage (MB)',
+                         data: [10, 1500, 50, 1000],
+                         backgroundColor: [
+                             'rgba(124, 58, 237, 0.8)',
+                             'rgba(236, 72, 153, 0.8)',
+                             'rgba(6, 182, 212, 0.8)',
+                             'rgba(16, 185, 129, 0.8)'
+                         ]
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     plugins: { legend: { position: 'top' } },
+                     scales: { y: { beginAtZero: true } }
+                 }
+             });
+         }
+
+         async function refreshDashboard() {
+             await loadDashboardData();
+             createDashboardCharts();
+         }
+
+         
+
+         // Initialize and focus input
+         document.addEventListener('DOMContentLoaded', function() {
+             messageInput.focus();
+         });
+    </script>
+</body>
+</html>

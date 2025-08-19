@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoGen AI - Programming Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --background: #0a0a0a;
+            --surface: #1a1a1a;
+            --surface-light: #2a2a2a;
+            --surface-lighter: #3a3a3a;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border: #374151;
+            --border-light: #4b5563;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .popout-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(20px);
+        }
+
+        .popout-window {
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 95vw;
+            height: 90vh;
+            max-width: 1600px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .popout-window::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-primary);
+        }
+
+        .popout-header {
+            background: var(--surface-light);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-title {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-title::before {
+            content: "🧠";
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            color: var(--success-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .close-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .popout-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .input-section {
+            flex: 1;
+            padding: 2rem;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-section {
+            flex: 1;
+            padding: 2rem;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            width: 4px;
+            height: 20px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            content: '';
+        }
+
+        .input-area {
+            flex: 1;
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-area:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .input-area::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .language-selector {
+            background: var(--surface-light);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            outline: none;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .language-selector:focus {
+            border-color: var(--primary-color);
+        }
+
+        .send-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:disabled {
+            background: var(--surface-lighter);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .suggestions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-btn {
+            background: var(--surface-light);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .output-area {
+            flex: 1;
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .output-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .output-area::-webkit-scrollbar-track {
+            background: var(--surface);
+            border-radius: 4px;
+        }
+
+        .output-area::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .output-area::-webkit-scrollbar-thumb:hover {
+            background: var(--border-light);
+        }
+
+        .code-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-language {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-btn {
+            background: var(--surface-lighter);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .code-content {
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .execution-result {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .result-header {
+            color: var(--success-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .result-header::before {
+            content: "▶";
+            color: var(--success-color);
+            font-size: 1.125rem;
+        }
+
+        .result-content {
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .error-result {
+            border-color: var(--error-color);
+        }
+
+        .error-result .result-header {
+            color: var(--error-color);
+        }
+
+        .error-result .result-header::before {
+            content: "⚠";
+            color: var(--error-color);
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--primary-color);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-bar {
+            background: var(--surface-light);
+            padding: 1rem 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success-color);
+        }
+
+        .status-indicator.error {
+            background: var(--error-color);
+        }
+
+        .status-indicator.warning {
+            background: var(--warning-color);
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+
+        .welcome-message h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .welcome-message p {
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .popout-content {
+                flex-direction: column;
+            }
+
+            .input-section,
+            .output-section {
+                flex: none;
+                height: 50%;
+            }
+
+            .input-section {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .popout-window {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .popout-header {
+                padding: 1rem;
+            }
+
+            .input-section,
+            .output-section {
+                padding: 1rem;
+            }
+
+            .input-controls {
+                flex-direction: column;
+            }
+
+            .suggestions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="popout-container" id="popoutContainer">
+        <div class="popout-window">
+            <div class="popout-header">
+                <div class="header-title">NexoGen AI Programming Assistant</div>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Ready</span>
+                    </div>
+                    <button class="close-btn" onclick="closePopout()">
+                        <i class="fas fa-times"></i>
+                        Close
+                    </button>
+                </div>
+            </div>
+            
+            <div class="popout-content">
+                <div class="input-section">
+                    <div class="section-title">Programming Request</div>
+                    <textarea 
+                        class="input-area" 
+                        id="programmingInput" 
+                        placeholder="Describe what you want to program or ask for code help..."
+                        rows="10"
+                    ></textarea>
+                    
+                    <div class="input-controls">
+                        <select class="language-selector" id="languageSelector">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="rust">Rust</option>
+                            <option value="go">Go</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="sql">SQL</option>
+                        </select>
+                        <button class="send-btn" id="sendBtn" onclick="sendProgrammingRequest()">
+                            <i class="fas fa-code"></i>
+                            Generate Code
+                        </button>
+                    </div>
+                    
+                    <div class="suggestions">
+                        <button class="suggestion-btn" onclick="setSuggestion('Create a simple calculator')">Calculator</button>
+                        <button class="suggestion-btn" onclick="setSuggestion('Sort an array of numbers')">Array Sort</button>
+                        <button class="suggestion-btn" onclick="setSuggestion('Create a REST API endpoint')">REST API</button>
+                        <button class="suggestion-btn" onclick="setSuggestion('Build a simple game')">Simple Game</button>
+                        <button class="suggestion-btn" onclick="setSuggestion('Database query examples')">Database</button>
+                        <button class="suggestion-btn" onclick="setSuggestion('Web scraping script')">Web Scraping</button>
+                    </div>
+                </div>
+                
+                <div class="output-section">
+                    <div class="section-title">AI Response</div>
+                    <div class="output-area" id="outputArea">
+                        <div class="welcome-message">
+                            <h3>Welcome to NexoGen AI Programming Assistant</h3>
+                            <p>Describe what you want to program, and I'll generate the code for you. You can specify the programming language or let me choose the best one for your needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span id="statusText">Ready to generate code</span>
+                </div>
+                <div class="status-item">
+                    <span>NexoGen AI v2.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <script>
+        let isProcessing = false;
+
+        // Close popout window
+        function closePopout() {
+            const container = document.getElementById('popoutContainer');
+            container.style.display = 'none';
+        }
+
+        // Set suggestion
+        function setSuggestion(text) {
+            document.getElementById('programmingInput').value = text;
+        }
+
+        // Send programming request
+        async function sendProgrammingRequest() {
+            if (isProcessing) return;
+            
+            const input = document.getElementById('programmingInput').value.trim();
+            const language = document.getElementById('languageSelector').value;
+            
+            if (!input) {
+                alert('Please enter a programming request');
+                return;
+            }
+            
+            isProcessing = true;
+            updateStatus('Processing request...', 'warning');
+            updateSendButton(true);
+            
+            const outputArea = document.getElementById('outputArea');
+            outputArea.innerHTML = '<div class="loading"><div class="spinner"></div>Generating code...</div>';
+            
+            try {
+                const response = await fetch('/api/programming', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        request: input,
+                        language: language
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayProgrammingResponse(result.response, language);
+                    updateStatus('Code generated successfully', 'success');
+                } else {
+                    displayError(result.error || 'Failed to generate code');
+                    updateStatus('Generation failed', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                displayError('Network error. Please try again.');
+                updateStatus('Network error', 'error');
+            } finally {
+                isProcessing = false;
+                updateSendButton(false);
+            }
+        }
+
+        // Display programming response
+        function displayProgrammingResponse(response, language) {
+            const outputArea = document.getElementById('outputArea');
+            
+            let html = '';
+            
+            // Add explanation if provided
+            if (response.explanation) {
+                html += `<div style="margin-bottom: 1.5rem; color: var(--text-secondary); line-height: 1.6; padding: 1rem; background: var(--surface-light); border-radius: 8px;">
+                    <strong style="color: var(--text-primary);">Explanation:</strong><br>
+                    ${response.explanation}
+                </div>`;
+            }
+            
+            // Add code blocks
+            if (response.code) {
+                html += `<div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">${language.toUpperCase()}</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                            Copy
+                        </button>
+                    </div>
+                    <pre class="code-content"><code class="language-${language}">${escapeHtml(response.code)}</code></pre>
+                </div>`;
+            }
+            
+            // Add execution result if provided
+            if (response.execution) {
+                const resultClass = response.execution.success ? 'execution-result' : 'execution-result error-result';
+                html += `<div class="${resultClass}">
+                    <div class="result-header">Execution Result</div>
+                    <div class="result-content">${escapeHtml(response.execution.output)}</div>
+                </div>`;
+            }
+            
+            // Add additional examples if provided
+            if (response.examples && response.examples.length > 0) {
+                html += `<div style="margin-top: 1.5rem;">
+                    <div style="color: var(--primary-color); font-weight: 600; margin-bottom: 1rem; font-size: 1rem;">Additional Examples:</div>`;
+                
+                response.examples.forEach((example, index) => {
+                    html += `<div class="code-block" style="margin-bottom: 1rem;">
+                        <div class="code-header">
+                            <span class="code-language">${example.language || language.toUpperCase()}</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                        <pre class="code-content"><code class="language-${example.language || language}">${escapeHtml(example.code)}</code></pre>
+                    </div>`;
+                });
+                
+                html += '</div>';
+            }
+            
+            outputArea.innerHTML = html;
+            
+            // Highlight syntax
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        }
+
+        // Display error
+        function displayError(message) {
+            const outputArea = document.getElementById('outputArea');
+            outputArea.innerHTML = `<div class="execution-result error-result">
+                <div class="result-header">Error</div>
+                <div class="result-content">${escapeHtml(message)}</div>
+            </div>`;
+        }
+
+        // Copy code
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block');
+            const codeElement = codeBlock.querySelector('code');
+            const text = codeElement.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy code');
+            });
+        }
+
+        // Update status
+        function updateStatus(text, type) {
+            const statusText = document.getElementById('statusText');
+            const statusIndicator = document.getElementById('statusIndicator');
+            
+            statusText.textContent = text;
+            statusIndicator.className = 'status-indicator ' + (type === 'error' ? 'error' : type === 'warning' ? 'warning' : '');
+        }
+
+        // Update send button
+        function updateSendButton(disabled) {
+            const sendBtn = document.getElementById('sendBtn');
+            sendBtn.disabled = disabled;
+            sendBtn.innerHTML = disabled ? '<div class="spinner"></div> Generating...' : '<i class="fas fa-code"></i> Generate Code';
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Handle Enter key in textarea
+        document.getElementById('programmingInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                sendProgrammingRequest();
+            }
+        });
+
+        // Initialize
+        updateStatus('Ready to generate code', 'success');
+    </script>
+</body>
+</html>
+

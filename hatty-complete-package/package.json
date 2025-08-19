@@ -1,0 +1,42 @@
+{
+  "name": "hatty-complete-mining-package",
+  "version": "1.0.0",
+  "description": "Complete Hatty blockchain mining suite with AI training capabilities",
+  "main": "hatty-mining-manager.js",
+  "scripts": {
+    "start": "node hatty-mining-manager.js",
+    "start-ts": "ts-node hatty-mining-manager.ts",
+    "background": "node hatty-background-miner.js",
+    "check-balance": "node check-balance.js",
+    "change-wallet": "node change-wallet.js",
+    "check-status": "node check-mining-status.js",
+    "test-rewards": "node test-new-rewards.js",
+    "valuation": "node project-valuation-analysis.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "chalk": "^4.1.2",
+    "marked": "^4.3.0",
+    "highlight.js": "^11.8.0"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "ts-node": "^10.9.1",
+    "@types/node": "^18.15.11"
+  },
+  "keywords": [
+    "hatty",
+    "blockchain",
+    "mining",
+    "ai",
+    "pouw",
+    "distributed-intelligence",
+    "proof-of-useful-work"
+  ],
+  "author": "Hatty Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hatty/hatty-mining-package"
+  }
+}

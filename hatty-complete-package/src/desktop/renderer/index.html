@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRON - AI + Blockchain Decentralized Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>VYRON</span>
+                </div>
+                <div class="node-status">
+                    <div class="status-indicator" id="statusIndicator">
+                        <i class="fas fa-circle"></i>
+                        <span id="statusText">Disconnected</span>
+                    </div>
+                    <button id="startNodeBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Node
+                    </button>
+                    <button id="stopNodeBtn" class="btn btn-danger" style="display: none;">
+                        <i class="fas fa-stop"></i> Stop Node
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-tab="mining">
+                        <i class="fas fa-hammer"></i>
+                        <span>Mining</span>
+                    </li>
+                    <li class="nav-item" data-tab="ai">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Platform</span>
+                    </li>
+                    <li class="nav-item" data-tab="wallet">
+                        <i class="fas fa-wallet"></i>
+                        <span>Wallet</span>
+                    </li>
+                    <li class="nav-item" data-tab="network">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Network</span>
+                    </li>
+                    <li class="nav-item" data-tab="blockchain">
+                        <i class="fas fa-link"></i>
+                        <span>Blockchain</span>
+                    </li>
+                    <li class="nav-item" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <p>Overview of your VYRON node status and performance</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Node Status Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-server"></i> Node Status</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value" id="nodeStatus">Stopped</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Uptime:</span>
+                                    <span class="value" id="nodeUptime">--</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Version:</span>
+                                    <span class="value" id="nodeVersion">0.1.0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mining Status Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-hammer"></i> Mining Status</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value" id="miningStatus">Inactive</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Hashrate:</span>
+                                    <span class="value" id="miningHashrate">--</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Blocks Mined:</span>
+                                    <span class="value" id="blocksMined">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Platform Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-robot"></i> AI Platform</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value" id="aiStatus">Inactive</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Active Tasks:</span>
+                                    <span class="value" id="activeTasks">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Completed Tasks:</span>
+                                    <span class="value" id="completedTasks">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Network Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-network-wired"></i> Network</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span class="label">Connected Peers:</span>
+                                    <span class="value" id="connectedPeers">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Network Status:</span>
+                                    <span class="value" id="networkStatus">Disconnected</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Port:</span>
+                                    <span class="value" id="networkPort">8080</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="startMining()">
+                                <i class="fas fa-play"></i> Start Mining
+                            </button>
+                            <button class="btn btn-secondary" onclick="createAITask()">
+                                <i class="fas fa-plus"></i> Create AI Task
+                            </button>
+                            <button class="btn btn-secondary" onclick="createWallet()">
+                                <i class="fas fa-wallet"></i> Create Wallet
+                            </button>
+                            <button class="btn btn-secondary" onclick="showNetworkInfo()">
+                                <i class="fas fa-info-circle"></i> Network Info
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mining Tab -->
+                <div id="mining" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-hammer"></i> Mining</h2>
+                        <p>Manage your POUW mining operations</p>
+                    </div>
+                    
+                    <div class="mining-controls">
+                        <div class="control-group">
+                            <button id="startMiningBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Start Mining
+                            </button>
+                            <button id="stopMiningBtn" class="btn btn-danger" style="display: none;">
+                                <i class="fas fa-stop"></i> Stop Mining
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mining-stats">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4>Hashrate</h4>
+                                <div class="stat-value" id="miningHashrateValue">0 H/s</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Blocks Mined</h4>
+                                <div class="stat-value" id="blocksMinedValue">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total Rewards</h4>
+                                <div class="stat-value" id="totalRewards">0 VYRON</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>AI Tasks Processed</h4>
+                                <div class="stat-value" id="aiTasksProcessed">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mining-info">
+                        <h3>POUW Mining Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Mining Allocation:</strong> 5% blockchain, 95% AI tasks
+                            </div>
+                            <div class="info-item">
+                                <strong>Block Time:</strong> 12 minutes
+                            </div>
+                            <div class="info-item">
+                                <strong>Initial Reward:</strong> 120 VYRON per block
+                            </div>
+                            <div class="info-item">
+                                <strong>Difficulty:</strong> <span id="miningDifficulty">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Platform Tab -->
+                <div id="ai" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-robot"></i> AI Platform</h2>
+                        <p>Create and manage AI tasks</p>
+                    </div>
+                    
+                    <div class="ai-controls">
+                        <div class="task-creator">
+                            <h3>Create New AI Task</h3>
+                            <div class="form-group">
+                                <label for="taskType">Task Type:</label>
+                                <select id="taskType" class="form-control">
+                                    <option value="nlp">Natural Language Processing</option>
+                                    <option value="vision">Computer Vision</option>
+                                    <option value="code">Code Generation</option>
+                                    <option value="translation">Language Translation</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskInput">Input:</label>
+                                <textarea id="taskInput" class="form-control" placeholder="Enter your task input..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskPriority">Priority:</label>
+                                <select id="taskPriority" class="form-control">
+                                    <option value="low">Low</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                            <button id="createTaskBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Create Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ai-stats">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4>Active Tasks</h4>
+                                <div class="stat-value" id="aiActiveTasks">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Pending Tasks</h4>
+                                <div class="stat-value" id="aiPendingTasks">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Completed Tasks</h4>
+                                <div class="stat-value" id="aiCompletedTasks">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Contributors</h4>
+                                <div class="stat-value" id="aiContributors">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-list">
+                        <h3>Recent Tasks</h3>
+                        <div id="taskList" class="task-container">
+                            <div class="no-tasks">No tasks created yet</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallet Tab -->
+                <div id="wallet" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-wallet"></i> Wallet</h2>
+                        <p>Manage your VYRON wallet and transactions</p>
+                    </div>
+                    
+                    <div class="wallet-controls">
+                        <button id="createWalletBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create New Wallet
+                        </button>
+                        <button id="importWalletBtn" class="btn btn-secondary">
+                            <i class="fas fa-upload"></i> Import Wallet
+                        </button>
+                    </div>
+
+                    <div class="wallet-info" id="walletInfo" style="display: none;">
+                        <div class="wallet-card">
+                            <h3>Wallet Information</h3>
+                            <div class="wallet-details">
+                                <div class="detail-item">
+                                    <span class="label">Address:</span>
+                                    <span class="value" id="walletAddress">--</span>
+                                    <button class="btn-copy" onclick="copyToClipboard('walletAddress')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Balance:</span>
+                                    <span class="value" id="walletBalance">0 VYRON</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Private Key:</span>
+                                    <span class="value" id="walletPrivateKey">--</span>
+                                    <button class="btn-copy" onclick="copyToClipboard('walletPrivateKey')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="send-transaction">
+                        <h3>Send VYRON</h3>
+                        <div class="form-group">
+                            <label for="recipientAddress">Recipient Address:</label>
+                            <input type="text" id="recipientAddress" class="form-control" placeholder="Enter recipient address">
+                        </div>
+                        <div class="form-group">
+                            <label for="sendAmount">Amount (VYRON):</label>
+                            <input type="number" id="sendAmount" class="form-control" placeholder="0.00" step="0.01">
+                        </div>
+                        <button id="sendTransactionBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Transaction
+                        </button>
+                    </div>
+
+                    <div class="transaction-history">
+                        <h3>Transaction History</h3>
+                        <div id="transactionList" class="transaction-container">
+                            <div class="no-transactions">No transactions yet</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Tab -->
+                <div id="network" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-network-wired"></i> Network</h2>
+                        <p>Monitor network connections and peers</p>
+                    </div>
+                    
+                    <div class="network-stats">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4>Connected Peers</h4>
+                                <div class="stat-value" id="networkPeers">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Network Status</h4>
+                                <div class="stat-value" id="networkStatusValue">Disconnected</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Port</h4>
+                                <div class="stat-value" id="networkPortValue">8080</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Node ID</h4>
+                                <div class="stat-value" id="nodeId">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="peer-list">
+                        <h3>Connected Peers</h3>
+                        <div id="peerList" class="peer-container">
+                            <div class="no-peers">No peers connected</div>
+                        </div>
+                    </div>
+
+                    <div class="network-controls">
+                        <h3>Network Controls</h3>
+                        <div class="control-group">
+                            <button id="connectPeerBtn" class="btn btn-primary">
+                                <i class="fas fa-link"></i> Connect to Peer
+                            </button>
+                            <button id="disconnectPeerBtn" class="btn btn-secondary">
+                                <i class="fas fa-unlink"></i> Disconnect Peer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blockchain Tab -->
+                <div id="blockchain" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-link"></i> Blockchain</h2>
+                        <p>View blockchain information and recent blocks</p>
+                    </div>
+                    
+                    <div class="blockchain-stats">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4>Block Height</h4>
+                                <div class="stat-value" id="blockHeight">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total Supply</h4>
+                                <div class="stat-value" id="totalSupply">100,000,000 VYRON</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Circulating Supply</h4>
+                                <div class="stat-value" id="circulatingSupply">--</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Block Time</h4>
+                                <div class="stat-value" id="blockTime">12 minutes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-blocks">
+                        <h3>Recent Blocks</h3>
+                        <div id="blockList" class="block-container">
+                            <div class="no-blocks">No blocks available</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-transactions">
+                        <h3>Recent Transactions</h3>
+                        <div id="transactionBlockchainList" class="transaction-container">
+                            <div class="no-transactions">No transactions available</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings" class="tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-cog"></i> Settings</h2>
+                        <p>Configure your VYRON node settings</p>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="networkPort">Network Port:</label>
+                            <input type="number" id="settingsNetworkPort" class="form-control" value="8080">
+                        </div>
+                        <div class="form-group">
+                            <label for="dataDirectory">Data Directory:</label>
+                            <input type="text" id="dataDirectory" class="form-control" value="./data">
+                        </div>
+                        <div class="form-group">
+                            <label for="enableMining">Enable Mining:</label>
+                            <input type="checkbox" id="enableMining" class="form-checkbox">
+                        </div>
+                        <div class="form-group">
+                            <label for="enableAI">Enable AI Platform:</label>
+                            <input type="checkbox" id="enableAI" class="form-checkbox" checked>
+                        </div>
+                        <button id="saveSettingsBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

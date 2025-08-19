@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoGen - Connect Wallet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .brain-icon {
+            width: 40px;
+            height: 40px;
+            position: relative;
+        }
+
+        .brain-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px 0 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            color: white;
+        }
+
+        .brain-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            color: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .brand-text .tagline {
+            font-size: 0.9em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .vyron-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: 600;
+            margin-top: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-container {
+            margin-bottom: 25px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .connect-btn {
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .connect-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.available {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .wallet-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.8em;
+            border: 1px solid #e9ecef;
+            word-break: break-all;
+        }
+
+        .disconnect-btn {
+            width: 100%;
+            padding: 10px 16px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .disconnect-btn:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 0.8em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 25px 20px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .logo-section {
+                gap: 12px;
+            }
+
+            .brand-text h1 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <div class="brain-icon">
+                        <div class="brain-left">🧠</div>
+                        <div class="brain-right">⚡</div>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <h1>NexoGen</h1>
+                    <div class="tagline">Connect Your Wallet</div>
+                    <div class="vyron-badge">Powered by VYRON</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('vyron')">VYRON Wallet</button>
+                    <button class="tab-btn" onclick="switchTab('metamask')">MetaMask</button>
+                    <button class="tab-btn" onclick="switchTab('trust')">Trust Wallet</button>
+                </div>
+
+                <!-- VYRON Wallet Tab -->
+                <div id="vyron-tab" class="tab-content active">
+                    <div class="input-group">
+                        <label for="vyron-private-key">Private Key (Optional)</label>
+                        <input type="password" id="vyron-private-key" class="input-field" placeholder="Enter your private key to import existing wallet">
+                    </div>
+                    <button class="connect-btn" onclick="connectVyronWallet()">Create/Import VYRON Wallet</button>
+                    <div id="vyronStatus" class="status disconnected">Not Connected</div>
+                    <div id="vyronInfo" class="wallet-info" style="display: none;"></div>
+                    <button id="vyronDisconnect" class="disconnect-btn" onclick="disconnectVyron()" style="display: none;">Disconnect</button>
+                </div>
+
+                <!-- MetaMask Tab -->
+                <div id="metamask-tab" class="tab-content">
+                    <button class="connect-btn" onclick="connectMetaMask()">Connect MetaMask</button>
+                    <div id="metamaskStatus" class="status disconnected">Not Connected</div>
+                    <div id="metamaskInfo" class="wallet-info" style="display: none;"></div>
+                    <button id="metamaskDisconnect" class="disconnect-btn" onclick="disconnectMetaMask()" style="display: none;">Disconnect</button>
+                </div>
+
+                <!-- Trust Wallet Tab -->
+                <div id="trust-tab" class="tab-content">
+                    <button class="connect-btn" onclick="connectTrustWallet()">Connect Trust Wallet</button>
+                    <div id="trustWalletStatus" class="status disconnected">Not Connected</div>
+                    <div id="trustWalletInfo" class="wallet-info" style="display: none;"></div>
+                    <button id="trustWalletDisconnect" class="disconnect-btn" onclick="disconnectTrustWallet()" style="display: none;">Disconnect</button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Connecting...</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>NexoGen Network - Powered by VYRON Blockchain</p>
+        </div>
+    </div>
+
+    <script>
+        // Wallet state
+        let vyronWallet = null;
+        let metamaskWallet = null;
+        let trustWallet = null;
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function updateStatus(elementId, status, message) {
+            const element = document.getElementById(elementId);
+            element.className = `status ${status}`;
+            element.textContent = message;
+        }
+
+        function updateInfo(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.innerHTML = `<strong>Address:</strong> ${data.address}<br><strong>Type:</strong> ${data.type}`;
+        }
+
+        function showDisconnectButton(walletType) {
+            document.getElementById(walletType + 'Disconnect').style.display = 'block';
+        }
+
+        function hideDisconnectButton(walletType) {
+            document.getElementById(walletType + 'Disconnect').style.display = 'none';
+        }
+
+        // VYRON Wallet Functions
+        async function connectVyronWallet() {
+            showLoading();
+            try {
+                const privateKey = document.getElementById('vyron-private-key').value.trim();
+                
+                let wallet;
+                if (privateKey) {
+                    // Import existing wallet
+                    wallet = {
+                        address: 'VYRON_IMPORTED_' + Math.random().toString(36).substr(2, 8).toUpperCase(),
+                        privateKey: privateKey,
+                        type: 'vyron',
+                        provider: 'vyron'
+                    };
+                } else {
+                    // Create new wallet
+                    wallet = {
+                        address: 'VYRON_' + Math.random().toString(36).substr(2, 16).toUpperCase(),
+                        privateKey: 'sk_' + Math.random().toString(36).substr(2, 32),
+                        type: 'vyron',
+                        provider: 'vyron'
+                    };
+                }
+                
+                vyronWallet = wallet;
+                updateStatus('vyronStatus', 'connected', `Connected: ${wallet.address.substring(0, 20)}...`);
+                updateInfo('vyronInfo', wallet);
+                showDisconnectButton('vyron');
+                
+                console.log('✅ VYRON Wallet connected:', wallet);
+            } catch (error) {
+                console.error('❌ Failed to connect VYRON wallet:', error);
+                updateStatus('vyronStatus', 'disconnected', 'Failed to connect');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function disconnectVyron() {
+            vyronWallet = null;
+            updateStatus('vyronStatus', 'disconnected', 'Not Connected');
+            document.getElementById('vyronInfo').style.display = 'none';
+            hideDisconnectButton('vyron');
+            document.getElementById('vyron-private-key').value = '';
+            console.log('🛑 VYRON Wallet disconnected');
+        }
+
+        // MetaMask Functions
+        async function connectMetaMask() {
+            showLoading();
+            try {
+                if (typeof window.ethereum === 'undefined') {
+                    throw new Error('MetaMask is not installed');
+                }
+
+                const accounts = await window.ethereum.request({ 
+                    method: 'eth_requestAccounts' 
+                });
+                
+                const chainId = await window.ethereum.request({ 
+                    method: 'eth_chainId' 
+                });
+
+                metamaskWallet = {
+                    address: accounts[0],
+                    chainId: chainId,
+                    provider: 'metamask'
+                };
+
+                updateStatus('metamaskStatus', 'connected', `Connected: ${accounts[0].substring(0, 20)}...`);
+                updateInfo('metamaskInfo', metamaskWallet);
+                showDisconnectButton('metamask');
+                
+                console.log('✅ MetaMask connected:', metamaskWallet);
+            } catch (error) {
+                console.error('❌ Failed to connect MetaMask:', error);
+                updateStatus('metamaskStatus', 'disconnected', 'Failed to connect');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function disconnectMetaMask() {
+            metamaskWallet = null;
+            updateStatus('metamaskStatus', 'disconnected', 'Not Connected');
+            document.getElementById('metamaskInfo').style.display = 'none';
+            hideDisconnectButton('metamask');
+            console.log('🛑 MetaMask disconnected');
+        }
+
+        // Trust Wallet Functions
+        async function connectTrustWallet() {
+            showLoading();
+            try {
+                if (typeof window.trustwallet === 'undefined') {
+                    throw new Error('Trust Wallet is not available');
+                }
+
+                const accounts = await window.trustwallet.request({ 
+                    method: 'eth_requestAccounts' 
+                });
+                
+                const chainId = await window.trustwallet.request({ 
+                    method: 'eth_chainId' 
+                });
+
+                trustWallet = {
+                    address: accounts[0],
+                    chainId: chainId,
+                    provider: 'trustwallet'
+                };
+
+                updateStatus('trustWalletStatus', 'connected', `Connected: ${accounts[0].substring(0, 20)}...`);
+                updateInfo('trustWalletInfo', trustWallet);
+                showDisconnectButton('trustWallet');
+                
+                console.log('✅ Trust Wallet connected:', trustWallet);
+            } catch (error) {
+                console.error('❌ Failed to connect Trust Wallet:', error);
+                updateStatus('trustWalletStatus', 'disconnected', 'Failed to connect');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function disconnectTrustWallet() {
+            trustWallet = null;
+            updateStatus('trustWalletStatus', 'disconnected', 'Not Connected');
+            document.getElementById('trustWalletInfo').style.display = 'none';
+            hideDisconnectButton('trustWallet');
+            console.log('🛑 Trust Wallet disconnected');
+        }
+
+        // Check wallet availability on page load
+        window.addEventListener('load', function() {
+            // Check MetaMask availability
+            if (typeof window.ethereum !== 'undefined' && window.ethereum.isMetaMask) {
+                updateStatus('metamaskStatus', 'available', 'MetaMask Available - Click to Connect');
+            }
+
+            // Check Trust Wallet availability
+            if (typeof window.trustwallet !== 'undefined') {
+                updateStatus('trustWalletStatus', 'available', 'Trust Wallet Available - Click to Connect');
+            }
+
+            console.log('🔍 Checking wallet availability...');
+        });
+    </script>
+</body>
+</html>
